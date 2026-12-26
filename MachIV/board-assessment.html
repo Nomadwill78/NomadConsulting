@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#003766">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Score a nonprofit's governance safeguards, observed leadership conduct, and people data to get a risk tier and next steps.">
+  <title>Board Governance Risk Assessment | Nomad Consulting</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <img src="assets/nomad-consulting-logo-white.png" alt="Nomad Consulting" width="64" height="72">
+      <div>
+        <div class="brand">Nomad Consulting</div>
+        <h1>Board Governance Risk Assessment</h1>
+      </div>
+    </div>
+  </header>
+  <nav class="tools" aria-label="Leadership integrity tools">
+    <div class="wrap">
+      <a href="index.html">Mach IV self-reflection</a>
+      <a href="board-assessment.html" aria-current="page">Board governance risk assessment</a>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <p>This assessment helps a nonprofit board find and close the conditions that let manipulative leadership take hold. It scores what a board can see and change: governance safeguards (Module A), conduct that staff and board members have observed (Module B), and patterns in people data (Module C). It does not diagnose anyone's personality.</p>
+
+    <div class="notice">
+      <p><strong>Before you start.</strong> The board, not the executive, should own this assessment and its results. Describe structures and behavior, never character. If you find signs of fraud, diversion of assets, harassment, or retaliation, stop and engage outside counsel. Thresholds are provisional professional judgment and will be recalibrated as assessments are completed.</p>
+      <p>Everything you enter stays in this browser. Nothing is saved or sent. Use Print to keep a copy.</p>
+    </div>
+
+    <form id="assess-form" novalidate>
+      <h2>Module A: Governance Opportunity Scan</h2>
+      <p>Score each safeguard from documents, not from memory. A verbal "yes, we do that" scores Partial at best. Higher totals mean more room for manipulation (0 to 40).</p>
+      <div class="card" id="indicators"></div>
+
+      <h3>Critical overrides</h3>
+      <p>Any of these places the organization in Tier 4, whatever the other scores.</p>
+      <div class="card" id="overrides"></div>
+
+      <h2>Module B: Leadership Conduct Survey (360)</h2>
+      <p>Run the survey anonymously through a tool the board controls, with at least 5 raters per group (board, direct reports, other staff). Enter the summary numbers here. Leave a field blank if the survey has not been run.</p>
+      <details class="card">
+        <summary><strong>See the 15 survey items</strong></summary>
+        <p class="muted">Raters answer for the past 12 months: 1 Never, 2 Rarely, 3 Sometimes, 4 Often, 5 Very often, or No basis to judge.</p>
+        <ol>
+          <li>Limited who on staff can speak with board members</li>
+          <li>Held back information others needed to do their jobs or govern</li>
+          <li>Blocked efforts to share decision authority or plan for succession</li>
+          <li>Told the board one version of events and staff another</li>
+          <li>Used the mission to justify unpaid work, rule-bending, or poor treatment of staff</li>
+          <li>Took credit for others' work or shifted blame for their own decisions</li>
+          <li>Made promises or offered praise that later proved strategic rather than sincere</li>
+          <li>Treated questions or disagreement as disloyalty</li>
+          <li>Acted against someone after they raised a concern</li>
+          <li>Divided staff or board into allies and opponents</li>
+          <li>Put personal visibility ahead of the organization's interests</li>
+          <li>Sought titles, perks, or recognition beyond what the role warrants</li>
+          <li>Built coalitions in ways the board and staff could see and understand (healthy political skill)</li>
+          <li>Explained the real reasons behind decisions (healthy political skill)</li>
+          <li>Kept working relationships intact after disagreements (healthy political skill)</li>
+        </ol>
+      </details>
+      <div class="card">
+        <div class="row">
+          <label for="conductMean">Conduct mean: average of items 1 to 12 across all raters except the leader (1 to 5)</label>
+          <input type="number" id="conductMean" min="1" max="5" step="0.01" inputmode="decimal">
+        </div>
+        <div class="row">
+          <label for="flaggedItems">Flagged items: number of items 1 to 12 where 30% or more of any rater group answered Often or Very often</label>
+          <input type="number" id="flaggedItems" min="0" max="12" step="1" inputmode="numeric">
+        </div>
+        <div class="row">
+          <label for="politicalMean">Political skill mean: average of items 13 to 15 (optional, 1 to 5)</label>
+          <input type="number" id="politicalMean" min="1" max="5" step="0.01" inputmode="decimal">
+        </div>
+      </div>
+
+      <h2>Module C: People Data Signals</h2>
+      <p>Check each signal found in the last 36 months of HR records.</p>
+      <div class="card" id="signals"></div>
+
+      <div class="actions">
+        <button type="submit">Get risk tier</button>
+        <button type="reset" class="secondary">Clear all</button>
+      </div>
+      <p class="error" id="error" role="alert" hidden></p>
+    </form>
+
+    <section class="result" id="result" hidden aria-live="polite">
+      <div class="muted">Risk tier</div>
+      <div class="big">Tier <span id="tierNum"></span>: <span id="tierName"></span></div>
+      <p><span class="tier" id="tierBadge"></span> <span id="tierResponse"></span></p>
+      <div id="incomplete" class="notice" hidden><p>Module B or C is incomplete, so this tier rests mainly on governance structures. Complete the survey and HR review before acting on a Tier 1 or Tier 2 result.</p></div>
+
+      <h3>Scores</h3>
+      <div class="card" id="scoreRows"></div>
+
+      <h3>Close these gaps first</h3>
+      <ol id="gaps"></ol>
+      <p id="noGaps" class="muted" hidden>No safeguard is scored Missing.</p>
+
+      <h3>Next steps for this tier</h3>
+      <ul id="steps"></ul>
+      <p id="political" class="muted" hidden></p>
+
+      <div class="actions">
+        <button type="button" class="secondary" onclick="window.print()">Print or save as PDF</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>Built on the Nomad Consulting research review "Machiavellian propensities of nonprofit managers" and the Machiavellianism Risk Assessment and Intervention Plan. This tool supports board judgment and does not replace legal advice.</p>
+      <p>Nomad Consulting, Memphis, Tennessee.</p>
+    </div>
+  </footer>
+
+  <script src="scoring.js"></script>
+  <script>
+    (function () {
+      var S = window.NomadScoring;
+      var form = document.getElementById('assess-form');
+      var errorEl = document.getElementById('error');
+      var resultEl = document.getElementById('result');
+
+      var STEPS = {
+        1: [
+          'Adopt the "remove the mission" rule: when a departure from policy is justified by client benefit, ask what the decision looks like without that benefit (within 30 days).',
+          'Report the number of whistleblower reports, not their content, at every board meeting.',
+          'Repeat Modules A and C in 12 months.'
+        ],
+        2: [
+          'Open two board information channels that bypass the executive: the finance committee meets the bookkeeper or auditor alone, and the staff survey goes straight to a board committee (within 60 days).',
+          'Adopt a whistleblower policy with a route to the board chair or an outside hotline (within 45 days).',
+          'Require two approvals above a set dollar threshold and board-officer approval of executive expenses (within 45 days).',
+          'Reconcile restricted funds monthly and report them to the finance committee (within 60 days).',
+          'Adopt term limits, a board-led nominating process, and a succession policy (within 90 days).',
+          'Rescore Module A at day 90. Target: down 40% or below 13.'
+        ],
+        3: [
+          'Board chair and one officer hold a facilitated feedback session on the 360 results; the leader responds in writing (within 14 days).',
+          'Name a board liaison staff can reach directly and send a written non-retaliation notice to all staff (within 14 days).',
+          'Agree a 6-month development plan with 3 to 5 behavior goals tied to the flagged items, and engage an external coach with the board as client (within 30 days).',
+          'Make "how results were achieved" at least 30% of the executive\'s annual evaluation (within 60 days).',
+          'Rerun Module B at month 6. Target: conduct mean down 0.5 or below 2.0, with no flagged items.'
+        ],
+        4: [
+          'Hold an executive session without the executive and engage outside counsel (within 7 days).',
+          'Put interim controls in place: dual signatures on all payments, board-officer approval for hires and terminations, direct board access to bank and payroll systems (within 7 days).',
+          'Issue document preservation and non-retaliation notices through counsel (within 7 days).',
+          'Commission an independent investigation scoped by the board (within 14 days).',
+          'Check grant agreements for funder notification duties, through counsel (within 21 days).',
+          'After the investigation, complete every Tier 2 step (by day 120).'
+        ]
+      };
+
+      var LEVEL_WORDS = { low: 'Low', elevated: 'Elevated', high: 'High' };
+
+      function el(tag, cls, text) {
+        var e = document.createElement(tag);
+        if (cls) e.className = cls;
+        if (text !== undefined) e.textContent = text;
+        return e;
+      }
+
+      var indEl = document.getElementById('indicators');
+      var lastGroup = '';
+      S.INDICATORS.forEach(function (ind) {
+        if (ind.group !== lastGroup) {
+          indEl.appendChild(el('h3', '', ind.group));
+          lastGroup = ind.group;
+        }
+        var row = el('div', 'row');
+        var label = el('label', '', ind.number + '. ' + ind.text);
+        label.htmlFor = 'ind' + ind.number;
+        var sel = document.createElement('select');
+        sel.id = 'ind' + ind.number;
+        [['', 'Choose a score'], ['0', '0: In place and working'], ['1', '1: Partial or paper only'], ['2', '2: Missing']].forEach(function (o) {
+          var opt = document.createElement('option');
+          opt.value = o[0];
+          opt.textContent = o[1];
+          sel.appendChild(opt);
+        });
+        row.appendChild(label);
+        row.appendChild(sel);
+        indEl.appendChild(row);
+      });
+
+      function checkbox(container, id, text) {
+        var wrap = el('div', 'check');
+        var input = document.createElement('input');
+        input.type = 'checkbox';
+        input.id = id;
+        var label = el('label', '', text);
+        label.htmlFor = id;
+        wrap.appendChild(input);
+        wrap.appendChild(label);
+        container.appendChild(wrap);
+      }
+
+      var ovEl = document.getElementById('overrides');
+      S.OVERRIDES.forEach(function (o) { checkbox(ovEl, 'ov-' + o.id, o.text); });
+
+      var sigEl = document.getElementById('signals');
+      S.SIGNALS.forEach(function (s, i) { checkbox(sigEl, 'sig' + (i + 1), 'C' + (i + 1) + '. ' + s); });
+
+      function numOrNull(id, min, max) {
+        var v = document.getElementById(id).value.trim();
+        if (v === '') return null;
+        var n = Number(v);
+        if (isNaN(n) || n < min || n > max) throw new Error('Check the value for ' + document.querySelector('label[for="' + id + '"]').textContent.split(':')[0] + ': it must be between ' + min + ' and ' + max + '.');
+        return n;
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        try {
+          var indicators = [];
+          var missing = [];
+          S.INDICATORS.forEach(function (ind) {
+            var v = document.getElementById('ind' + ind.number).value;
+            if (v === '') missing.push(ind.number);
+            indicators.push(v === '' ? null : Number(v));
+          });
+          if (missing.length) throw new Error('Score every Module A safeguard. Still open: ' + missing.join(', ') + '.');
+
+          var overrides = S.OVERRIDES.filter(function (o) { return document.getElementById('ov-' + o.id).checked; }).map(function (o) { return o.id; });
+          var peopleTotal = S.SIGNALS.filter(function (s, i) { return document.getElementById('sig' + (i + 1)).checked; }).length;
+          var conductMean = numOrNull('conductMean', 1, 5);
+          var flaggedItems = numOrNull('flaggedItems', 0, 12);
+          var politicalMean = numOrNull('politicalMean', 1, 5);
+          if (flaggedItems !== null && !Number.isInteger(flaggedItems)) throw new Error('Flagged items must be a whole number.');
+
+          var r = S.assess({
+            indicators: indicators,
+            overrides: overrides,
+            behavior: { conductMean: conductMean, flaggedItems: flaggedItems, peopleTotal: peopleTotal }
+          });
+          errorEl.hidden = true;
+          render(r, { conductMean: conductMean, flaggedItems: flaggedItems, peopleTotal: peopleTotal, politicalMean: politicalMean, overrides: overrides });
+        } catch (err) {
+          errorEl.textContent = err.message;
+          errorEl.hidden = false;
+          resultEl.hidden = true;
+        }
+      });
+
+      form.addEventListener('reset', function () {
+        resultEl.hidden = true;
+        errorEl.hidden = true;
+      });
+
+      function render(r, v) {
+        document.getElementById('tierNum').textContent = r.tier;
+        document.getElementById('tierName').textContent = r.tierName;
+        var badge = document.getElementById('tierBadge');
+        badge.className = 'tier tier-' + r.tier;
+        badge.textContent = 'Tier ' + r.tier;
+        document.getElementById('tierResponse').textContent = r.response;
+        // Module C is always answered (unchecked boxes count as zero), so only Module B can be missing.
+        document.getElementById('incomplete').hidden = !(v.conductMean === null || v.flaggedItems === null);
+
+        var rows = document.getElementById('scoreRows');
+        rows.innerHTML = '';
+        function addRow(name, value) {
+          var row = el('div', 'row');
+          row.appendChild(el('div', '', name));
+          row.appendChild(el('strong', '', value));
+          rows.appendChild(row);
+        }
+        addRow('Module A: opportunity total (0 to 40)', r.opportunityTotal + ' (' + LEVEL_WORDS[r.opportunityLevel] + ')');
+        addRow('Module B: conduct mean (1 to 5)', v.conductMean === null ? 'Not entered' : v.conductMean.toFixed(2) + ' (' + LEVEL_WORDS[r.behaviorLevels.conduct] + ')');
+        addRow('Module B: flagged items', v.flaggedItems === null ? 'Not entered' : v.flaggedItems + ' (' + LEVEL_WORDS[r.behaviorLevels.flags] + ')');
+        addRow('Module C: people data signals (0 to 10)', v.peopleTotal + ' (' + LEVEL_WORDS[r.behaviorLevels.people] + ')');
+        addRow('Critical overrides', v.overrides.length ? String(v.overrides.length) : 'None');
+        addRow('Opportunity signal', r.opportunityHigh ? 'High' : 'Low');
+        addRow('Behavior signal', r.behaviorHigh ? 'High' : 'Low');
+
+        var gaps = document.getElementById('gaps');
+        gaps.innerHTML = '';
+        r.gaps.slice(0, 8).forEach(function (g) { gaps.appendChild(el('li', '', g.number + '. ' + g.text + ' (' + g.group + ')')); });
+        document.getElementById('noGaps').hidden = r.gaps.length > 0;
+
+        var steps = document.getElementById('steps');
+        steps.innerHTML = '';
+        STEPS[r.tier].forEach(function (s) { steps.appendChild(el('li', '', s)); });
+
+        var pol = document.getElementById('political');
+        if (v.politicalMean !== null) {
+          pol.hidden = false;
+          pol.textContent = v.politicalMean >= 4 && r.behaviorLevels.conduct === 'low'
+            ? 'Political skill mean ' + v.politicalMean.toFixed(2) + ' with low concern scores: this is the profile of an effective, openly political executive.'
+            : 'Political skill mean: ' + v.politicalMean.toFixed(2) + '. Read it beside the conduct mean; skilled influence that the board and staff can see is healthy.';
+        } else {
+          pol.hidden = true;
+        }
+
+        resultEl.hidden = false;
+        resultEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    })();
+  </script>
+</body>
+</html>
