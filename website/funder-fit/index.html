@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#143C72">
+  <meta name="description" content="A source-linked funder-fit research sprint for small and midsized nonprofits. Get a focused shortlist, giving evidence, and practical next steps.">
+  <title>Funder-Fit Research Sprint | Nomad Consulting</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --navy: #143C72;
+      --white: #FFFFFF;
+      --ink: #143C72;
+      --muted: rgba(20, 60, 114, .78);
+      --line: rgba(20, 60, 114, .2);
+      --soft: rgba(20, 60, 114, .045);
+      --shadow: 0 20px 56px rgba(20, 60, 114, .12);
+      --radius-lg: 28px;
+      --radius-md: 18px;
+      --page-width: 1160px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      min-width: 320px;
+      margin: 0;
+      background: var(--white);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    .wrap { width: min(var(--page-width), calc(100% - 48px)); margin-inline: auto; }
+
+    .topbar { padding: 12px 0; color: var(--white); background: var(--navy); }
+    .nav { display: flex; align-items: center; justify-content: space-between; gap: 28px; min-height: 128px; }
+    .brand { display: inline-flex; flex: 0 0 auto; align-items: center; text-decoration: none; }
+    .brand img { display: block; width: 108px; height: auto; }
+    .nav-links { display: flex; align-items: center; gap: 30px; }
+    .nav-links a { color: var(--white); font-weight: 650; text-decoration: none; text-underline-offset: 5px; }
+    .nav-links a:hover { text-decoration: underline; }
+    .nav-links .nav-cta { min-height: 48px; padding: 10px 18px; border: 1px solid var(--white); border-radius: 999px; color: var(--navy); background: var(--white); }
+    .nav-links .nav-cta:hover { text-decoration: none; opacity: .88; }
+
+    .hero { padding: 74px 0 78px; }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.04fr) minmax(360px, .96fr); align-items: center; gap: 58px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 11px; color: var(--navy); font-weight: 750; letter-spacing: .09em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; display: inline-block; width: 28px; height: 2px; background: var(--navy); }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { max-width: 700px; margin: 20px 0 18px; font-size: clamp(44px, 5.5vw, 70px); line-height: 1.04; letter-spacing: -.052em; font-weight: 760; }
+    .hero-copy { max-width: 650px; margin-bottom: 26px; color: var(--muted); font-size: 19px; line-height: 1.65; }
+    .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; margin-bottom: 22px; }
+    .button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 13px 21px; border: 1px solid transparent; border-radius: 999px; font-weight: 700; text-decoration: none; transition: transform .18s ease, opacity .18s ease; }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { color: var(--white); background: var(--navy); box-shadow: 0 9px 22px rgba(20, 60, 114, .18); }
+    .button-primary:hover { opacity: .88; }
+    .button-secondary { border-color: var(--navy); color: var(--navy); background: var(--white); }
+    .button-secondary:hover { background: var(--soft); }
+    .button svg { width: 18px; height: 18px; }
+    .hero-note { margin: 0; color: var(--muted); }
+    .hero-note strong { color: var(--navy); }
+
+    .visual-wrap { display: grid; justify-items: center; gap: 16px; padding: 28px; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--soft); }
+    .report-card { width: min(100%, 460px); padding: 28px; border: 1px solid var(--line); border-radius: 22px; background: var(--white); box-shadow: var(--shadow); }
+    .report-top { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+    .report-label { display: flex; align-items: center; gap: 11px; font-weight: 740; }
+    .report-icon { display: grid; width: 42px; height: 42px; place-items: center; border: 1px solid var(--navy); border-radius: 13px; color: var(--navy); background: var(--white); }
+    .report-icon svg { width: 22px; height: 22px; }
+    .status-pill { padding: 7px 12px; border: 1px solid var(--navy); border-radius: 999px; color: var(--navy); background: var(--white); font-weight: 650; }
+    .report-kicker { margin: 22px 0 5px; color: var(--muted); font-weight: 650; }
+    .report-heading { margin-bottom: 19px; font-size: 24px; line-height: 1.3; letter-spacing: -.025em; }
+    .signal-list { display: grid; gap: 11px; }
+    .signal { display: flex; align-items: center; gap: 13px; padding: 13px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--white); }
+    .signal-dot { flex: 0 0 auto; width: 12px; height: 12px; border-radius: 50%; background: var(--navy); }
+    .signal-text { display: grid; gap: 1px; }
+    .signal-text strong { font-weight: 700; line-height: 1.4; }
+    .signal-text span { color: var(--muted); line-height: 1.45; }
+    .report-foot { display: flex; align-items: center; gap: 10px; margin-top: 19px; padding-top: 17px; border-top: 1px solid var(--line); color: var(--muted); }
+    .report-foot svg { flex: 0 0 auto; width: 19px; height: 19px; color: var(--navy); }
+    .visual-note { max-width: 460px; margin: 0; color: var(--muted); font-weight: 650; text-align: center; }
+
+    .proof-strip { border-block: 1px solid var(--line); background: var(--white); }
+    .proof-grid { display: grid; grid-template-columns: repeat(3, 1fr); }
+    .proof-item { display: flex; align-items: center; gap: 15px; min-height: 100px; padding: 18px 25px; }
+    .proof-item + .proof-item { border-left: 1px solid var(--line); }
+    .proof-icon { display: grid; flex: 0 0 auto; width: 44px; height: 44px; place-items: center; border: 1px solid var(--navy); border-radius: 14px; color: var(--navy); background: var(--white); }
+    .proof-icon svg { width: 22px; height: 22px; }
+    .proof-item strong { display: block; line-height: 1.4; }
+    .proof-item span { display: block; color: var(--muted); line-height: 1.45; }
+
+    .section { padding: 92px 0; }
+    .section-head { max-width: 740px; margin-bottom: 38px; }
+    .section-head h2 { margin: 13px 0; font-size: clamp(34px, 4vw, 48px); line-height: 1.12; letter-spacing: -.045em; }
+    .section-head p { margin-bottom: 0; color: var(--muted); font-size: 18px; }
+    .deliverable-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .deliverable-card { min-height: 255px; padding: 27px; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--white); }
+    .deliverable-icon { display: grid; width: 48px; height: 48px; margin-bottom: 24px; place-items: center; border: 1px solid var(--navy); border-radius: 15px; color: var(--navy); background: var(--white); }
+    .deliverable-icon svg { width: 24px; height: 24px; }
+    .deliverable-card h3 { margin-bottom: 9px; font-size: 21px; line-height: 1.3; letter-spacing: -.02em; }
+    .deliverable-card p { margin: 0; color: var(--muted); }
+
+    .process { color: var(--white); background: var(--navy); }
+    .process .eyebrow { color: var(--white); }
+    .process .eyebrow::before { background: var(--white); }
+    .process .section-head p { color: rgba(255, 255, 255, .84); }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 1px solid rgba(255, 255, 255, .42); }
+    .step { padding: 28px 28px 0 0; }
+    .step + .step { padding-left: 27px; border-left: 1px solid rgba(255, 255, 255, .42); }
+    .step-number { display: inline-grid; width: 44px; height: 44px; margin-bottom: 22px; place-items: center; border-radius: 50%; color: var(--navy); background: var(--white); font-weight: 800; }
+    .step h3 { margin-bottom: 10px; font-size: 22px; letter-spacing: -.02em; }
+    .step p { margin: 0; color: rgba(255, 255, 255, .84); }
+
+    .fit-layout { display: grid; grid-template-columns: .88fr 1.12fr; align-items: center; gap: 70px; }
+    .fit-layout .section-head { margin-bottom: 0; }
+    .fit-checks { display: grid; gap: 12px; }
+    .fit-check { display: flex; gap: 14px; align-items: flex-start; padding: 17px 19px; border: 1px solid var(--line); border-radius: 16px; background: var(--white); }
+    .checkmark { display: grid; flex: 0 0 auto; width: 29px; height: 29px; place-items: center; border: 1px solid var(--navy); border-radius: 50%; color: var(--navy); background: var(--white); }
+    .checkmark svg { width: 15px; height: 15px; }
+    .fit-check p { margin: 0; color: var(--muted); }
+    .fit-check strong { color: var(--navy); }
+
+    .service { padding: 0 0 90px; }
+    .service-panel { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 38px; padding: 46px 50px; border-radius: var(--radius-lg); color: var(--white); background: var(--navy); box-shadow: var(--shadow); }
+    .service-panel .eyebrow { color: var(--white); }
+    .service-panel .eyebrow::before { background: var(--white); }
+    .service-panel h2 { max-width: 700px; margin: 13px 0 12px; font-size: clamp(32px, 4vw, 46px); line-height: 1.12; letter-spacing: -.04em; }
+    .service-panel p { max-width: 720px; margin: 0; color: rgba(255, 255, 255, .86); font-size: 17px; }
+    .service-badge { display: grid; width: 156px; height: 156px; place-items: center; padding: 18px; border: 1px solid rgba(255, 255, 255, .7); border-radius: 50%; text-align: center; }
+    .service-badge strong { display: block; color: var(--white); font-size: 34px; line-height: 1.15; }
+    .service-badge span { display: block; line-height: 1.35; }
+    .service-note { max-width: var(--page-width); margin: 18px auto 0; color: var(--muted); text-align: center; }
+    .service-note strong { color: var(--navy); }
+    .intake-link { display: flex; align-items: center; justify-content: space-between; gap: 18px; margin-top: 24px; padding: 20px 24px; border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--soft); }
+    .intake-link p { margin: 0; color: var(--muted); }
+    .intake-link p strong { color: var(--navy); }
+    .intake-link .button { flex: 0 0 auto; white-space: nowrap; }
+
+    .button-service { margin-top: 22px; color: var(--navy); background: var(--white); }
+    .button-service:hover { opacity: .88; }
+    .inquiry-panel { display: grid; grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr); gap: 42px; margin-top: 36px; padding: 42px; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--white); scroll-margin-top: 24px; }
+    .inquiry-copy h3 { margin: 15px 0 14px; font-size: 30px; line-height: 1.2; letter-spacing: -.035em; }
+    .inquiry-copy p { margin-bottom: 0; color: var(--muted); }
+    .inquiry-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .form-field { min-width: 0; }
+    .form-field label { display: block; margin-bottom: 7px; font-weight: 700; line-height: 1.45; }
+    .form-field label span { color: var(--muted); font-weight: 400; }
+    .form-field input, .form-field textarea { display: block; width: 100%; min-height: 52px; padding: 12px 14px; border: 1px solid var(--navy); border-radius: 10px; color: var(--navy); background: var(--white); font: inherit; }
+    .form-field textarea { min-height: 150px; resize: vertical; }
+    .form-field input::placeholder, .form-field textarea::placeholder { color: rgba(20, 60, 114, .72); opacity: 1; }
+    .form-wide { grid-column: 1 / -1; }
+    .form-privacy, .form-help { margin: 0; color: var(--muted); font-size: 16px; }
+    .form-privacy a { color: var(--navy); font-weight: 650; text-underline-offset: 3px; }
+    .form-help { margin-top: 12px; }
+    .form-trap { display: none; }
+    button.button { border: 0; font-family: inherit; font-size: 16px; line-height: 1.65; cursor: pointer; }
+    a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; }
+    .topbar a:focus-visible, .process a:focus-visible, .service-panel a:focus-visible, .footer a:focus-visible { outline-color: var(--white); }
+    .inquiry-success { margin-bottom: 24px; padding: 20px; border: 1px solid var(--navy); border-radius: 14px; background: var(--soft); }
+    .inquiry-success strong { display: block; margin-bottom: 6px; font-size: 20px; }
+    .inquiry-success p { margin: 0; color: var(--muted); }
+
+    .footer { padding: 26px 0 30px; color: var(--white); background: var(--navy); }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .footer .brand img { width: 88px; }
+    .footer p { margin: 0; color: rgba(255, 255, 255, .88); }
+
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 36px; }
+      .hero { padding-top: 54px; }
+      .visual-wrap { padding: 24px; }
+      .fit-layout { grid-template-columns: 1fr; gap: 35px; }
+      .service-panel { grid-template-columns: 1fr auto; padding: 38px; }
+      .inquiry-panel { grid-template-columns: 1fr; gap: 28px; padding: 36px; }
+    }
+    @media (max-width: 680px) {
+      .intake-link { flex-direction: column; align-items: stretch; }
+      .intake-link .button { white-space: normal; }
+      .wrap { width: min(calc(100% - 34px), var(--page-width)); }
+      .hero-grid > * { min-width: 0; }
+      .eyebrow { max-width: 100%; flex-wrap: wrap; letter-spacing: .035em; }
+      .visual-wrap { min-width: 0; grid-template-columns: minmax(0, 1fr); }
+      .report-card { min-width: 0; }
+      .report-top { flex-wrap: wrap; }
+      .topbar { padding: 8px 0; }
+      .nav { min-height: 102px; gap: 16px; }
+      .brand img { width: 88px; }
+      .nav-links { gap: 14px; }
+      .nav-links a { display: none; }
+      .nav-links .nav-cta { display: inline-flex; min-height: 48px; padding: 9px 14px; text-align: center; }
+      .hero { padding: 40px 0 48px; }
+      h1 { font-size: clamp(42px, 11.5vw, 58px); }
+      .hero-copy { font-size: 18px; }
+      .hero-actions { align-items: stretch; flex-direction: column; }
+      .button { width: 100%; }
+      .visual-wrap { padding: 18px; }
+      .report-card { padding: 21px; }
+      .report-heading { font-size: 22px; }
+      .proof-grid { grid-template-columns: 1fr; padding-block: 8px; }
+      .proof-item { min-height: 78px; padding: 13px 4px; }
+      .proof-item + .proof-item { border-left: 0; border-top: 1px solid var(--line); }
+      .section { padding: 68px 0; }
+      .section-head { margin-bottom: 28px; }
+      .section-head p { font-size: 17px; }
+      .deliverable-grid { grid-template-columns: 1fr; }
+      .deliverable-card { min-height: 0; padding: 24px; }
+      .deliverable-icon { margin-bottom: 18px; }
+      .steps { grid-template-columns: 1fr; }
+      .step, .step + .step { padding: 24px 0; border-left: 0; border-bottom: 1px solid rgba(255, 255, 255, .42); }
+      .step:last-child { border-bottom: 0; }
+      .step-number { margin-bottom: 14px; }
+      .service { padding-bottom: 62px; }
+      .service-panel { grid-template-columns: 1fr; gap: 25px; padding: 29px 24px; }
+      .service-badge { width: 128px; height: 128px; }
+      .service-badge strong { font-size: 29px; }
+      .service-note { padding-inline: 4px; text-align: left; }
+      .inquiry-panel { margin-top: 28px; padding: 26px 22px; }
+      .inquiry-form { grid-template-columns: 1fr; }
+      .inquiry-copy h3 { font-size: 28px; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+      .footer .brand img { width: 82px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="#top" aria-label="Nomad Consulting home">
+        <img src="/logo.png" alt="Nomad Consulting" width="190" height="213" decoding="async">
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#deliverables">What you get</a>
+        <a href="#process">How it works</a>
+        <a class="nav-cta" href="https://buy.stripe.com/6oU7sN0PU2JO25M6HU8ww0h">Purchase for $697</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow">Funder-fit research sprint</div>
+          <h1>Find funders that fit the work you already do.</h1>
+          <p class="hero-copy">A focused, source-linked shortlist for small and midsized grassroots nonprofits, matched to your mission, programs, geography, and eligibility.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="https://buy.stripe.com/6oU7sN0PU2JO25M6HU8ww0h">Purchase Funder-Fit for $697
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a class="button button-secondary" href="#deliverables">See what you receive</a>
+          </div>
+          <p class="hero-note"><strong>AI-assisted research. Human judgment. Sources you can check.</strong></p>
+        </div>
+
+        <div class="visual-wrap" role="group" aria-label="Illustrative preview of the funder-fit research process">
+          <div class="orbit" aria-hidden="true"></div>
+          <div class="report-card">
+            <div class="report-top">
+              <div class="report-label">
+                <span class="report-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 3.75h8.5L19 8.3v11.95H6V3.75Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 4v5h5M9 13h7M9 16.5h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                </span>
+                Research brief
+              </div>
+              <span class="status-pill">Illustrative preview</span>
+            </div>
+            <p class="report-kicker">A decision-ready shortlist</p>
+            <h2 class="report-heading">Every prospect gets checked against your organization.</h2>
+            <div class="signal-list">
+              <div class="signal"><span class="signal-dot" aria-hidden="true"></span><span class="signal-text"><strong>Mission and program fit</strong><span>Does the giving match your work?</span></span></div>
+              <div class="signal"><span class="signal-dot" aria-hidden="true"></span><span class="signal-text"><strong>Eligibility and geography</strong><span>Can your organization apply?</span></span></div>
+              <div class="signal"><span class="signal-dot" aria-hidden="true"></span><span class="signal-text"><strong>Past-giving evidence</strong><span>What does the public record show?</span></span></div>
+            </div>
+            <div class="report-foot">
+              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>Recommendations include practical next steps.</span>
+            </div>
+          </div>
+          <p class="visual-note">Built for clarity. Research you can review and act on.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="proof-strip" aria-label="Service approach">
+      <div class="wrap proof-grid">
+        <div class="proof-item">
+          <span class="proof-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 5.5h16v13H4zM8 9h8M8 13h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div><strong>25+ years in nonprofit leadership</strong><span>Experienced human review</span></div>
+        </div>
+        <div class="proof-item">
+          <span class="proof-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 4h10M7 8h10M5 12h14M7 16h10M9 20h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+          <div><strong>Evidence behind each recommendation</strong><span>Source links, not just names</span></div>
+        </div>
+        <div class="proof-item">
+          <span class="proof-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 3.5 19 6v5.2c0 4.4-2.8 7.5-7 9.3-4.2-1.8-7-4.9-7-9.3V6l7-2.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <div><strong>No promise of a grant award</strong><span>Better targeting, not guarantees</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="deliverables">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">The useful part</div>
+          <h2>From a long search to a shortlist you can evaluate.</h2>
+          <p>Get practical research that helps your team decide where to spend its limited fundraising time.</p>
+        </div>
+        <div class="deliverable-grid">
+          <article class="deliverable-card">
+            <span class="deliverable-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 5h16v14H4zM8 9h8M8 13h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <h3>A matched funder shortlist</h3>
+            <p>Prospects screened against your mission, programs, service area, and stated eligibility criteria.</p>
+          </article>
+          <article class="deliverable-card">
+            <span class="deliverable-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 3.75h8.5L19 8.3v11.95H6V3.75Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 4v5h5M9 13h7M9 16.5h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+            <h3>Evidence and source links</h3>
+            <p>Clear references for eligibility, geography, giving priorities, and publicly available past-giving information.</p>
+          </article>
+          <article class="deliverable-card">
+            <span class="deliverable-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 18.5h14M7 15l3-3 2.5 2.5L18 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M14.5 8H18v3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <h3>Recommended next steps</h3>
+            <p>A practical view of what to verify, where a conversation may help, and what your team could do next.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section process" id="process">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow">A clear process</div>
+          <h2>Technology speeds the search. Experience checks the fit.</h2>
+          <p>AI helps accelerate discovery and drafting. Damon applies more than 25 years of nonprofit leadership experience to check the sources, assess fit, and make the findings useful to your team.</p>
+        </div>
+        <div class="steps">
+          <article class="step">
+            <span class="step-number">1</span>
+            <h3>Share your context</h3>
+            <p>Outline your mission, programs, service area, organization profile, and current funding priorities.</p>
+          </article>
+          <article class="step">
+            <span class="step-number">2</span>
+            <h3>Research and screen</h3>
+            <p>Damon reviews source evidence, checks the reasoning, and flags uncertainty across alignment, eligibility, geography, and past giving.</p>
+          </article>
+          <article class="step">
+            <span class="step-number">3</span>
+            <h3>Review your next moves</h3>
+            <p>Receive a source-linked shortlist with practical notes to help your team prioritize follow-up.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="fit">
+      <div class="wrap fit-layout">
+        <div class="section-head">
+          <div class="eyebrow">Designed for your reality</div>
+          <h2>Start with the organization you are, not a generic profile.</h2>
+          <p>The strongest leads are the ones your team can verify and pursue with a clear rationale.</p>
+        </div>
+        <div class="fit-checks">
+          <div class="fit-check"><span class="checkmark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><p><strong>Small and midsized grassroots nonprofits</strong><br>Research sized for teams that need focus and usable next steps.</p></div>
+          <div class="fit-check"><span class="checkmark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><p><strong>Program and mission alignment</strong><br>Prospects are evaluated against what your organization actually delivers.</p></div>
+          <div class="fit-check"><span class="checkmark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><p><strong>Human review with transparent evidence</strong><br>Use the linked sources to check fit and decide what merits follow-up.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="service" id="pricing">
+      <div class="wrap">
+        <div class="service-panel">
+          <div>
+            <div class="eyebrow">Funder-Fit Research</div>
+            <h2>Get a source-linked shortlist, reviewed for fit.</h2>
+            <p>For a one-time fee of $697, receive a ranked prospect tracker and concise report with source links and fit notes for one nonprofit program area, covering up to 25 screened funders. Grant writing and application submission are not included. Funding is not guaranteed.</p>
+            <a class="button button-service" href="https://buy.stripe.com/6oU7sN0PU2JO25M6HU8ww0h">Purchase for $697</a>
+          </div>
+          <div class="service-badge"><div><strong>$697</strong><span>one-time fee</span></div></div>
+        </div>
+        <p class="service-note"><strong>Important:</strong> This service identifies and evaluates potential funding prospects. It does not promise a grant, award, or funding outcome.</p>
+        <div class="intake-link">
+          <p><strong>Already purchased?</strong> Complete the Funder-Fit client intake to begin the research process.</p>
+          <a class="button button-secondary" href="/funder-fit/intake.html">Complete client intake</a>
+        </div>
+        <div class="inquiry-panel" id="inquiry">
+          <div class="inquiry-copy">
+            <div class="eyebrow">Questions before you purchase?</div>
+            <h3>Tell us about your nonprofit.</h3>
+            <p>Share your program focus or any questions about the sprint. Nomad Consulting will reply to the email address you provide. Sending an inquiry does not commit you to a service.</p>
+          </div>
+          <div>
+            <div class="inquiry-success" id="inquiry-success" role="status" tabindex="-1" hidden>
+              <strong>Thanks. Your inquiry has been sent.</strong>
+              <p>Nomad Consulting will reply to the email address you provided.</p>
+            </div>
+            <form class="inquiry-form" action="https://formsubmit.co/95d26416330d4a2dac7ac735d8ad22d0" method="POST" aria-label="Funder-Fit inquiry">
+              <input type="hidden" name="_subject" value="New Funder-Fit inquiry | Nomad Consulting">
+              <input type="hidden" name="_template" value="table">
+              <input type="hidden" name="_next" value="https://nomad-consulting.netlify.app/funder-fit/?inquiry=sent#inquiry">
+              <div class="form-trap" aria-hidden="true"><label>Leave this field empty<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+              <div class="form-field">
+                <label for="inquiry-name">Your name</label>
+                <input id="inquiry-name" type="text" name="name" autocomplete="name" maxlength="100" required>
+              </div>
+              <div class="form-field">
+                <label for="inquiry-organization">Nonprofit name</label>
+                <input id="inquiry-organization" type="text" name="organization" autocomplete="organization" maxlength="150" required>
+              </div>
+              <div class="form-field">
+                <label for="inquiry-email">Reply-to email</label>
+                <input id="inquiry-email" type="email" name="email" autocomplete="email" maxlength="254" required>
+              </div>
+              <div class="form-field">
+                <label for="inquiry-area">Service area <span>(optional)</span></label>
+                <input id="inquiry-area" type="text" name="service_area" maxlength="160" placeholder="City, region, or areas served">
+              </div>
+              <div class="form-field form-wide">
+                <label for="inquiry-message">What would you like the sprint to help with?</label>
+                <textarea id="inquiry-message" name="message" rows="5" maxlength="2000" required placeholder="Briefly describe your program focus or funding-research question."></textarea>
+              </div>
+              <p class="form-privacy form-wide">Your message is processed by <a href="https://formsubmit.co/documentation" target="_blank" rel="noopener noreferrer">FormSubmit</a>, which retains submissions for 30 days, and delivered to Nomad Consulting's designated inbox. Please do not include sensitive personal or client information.</p>
+              <div class="form-wide">
+                <button class="button button-primary" type="submit">Send inquiry</button>
+                <p class="form-help">You may be asked to complete a brief spam check before your message is sent.</p>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <a class="brand" href="#top" aria-label="Back to top">
+        <img src="/logo.png" alt="Nomad Consulting" width="190" height="213" loading="lazy" decoding="async">
+      </a>
+      <p>Practical research. Clearer fundraising decisions.</p>
+    </div>
+  </footer>
+  <script>
+    if (new URLSearchParams(window.location.search).get('inquiry') === 'sent') {
+      const notice = document.getElementById('inquiry-success');
+      notice.hidden = false;
+      notice.focus({ preventScroll: true });
+      window.history.replaceState({}, '', window.location.pathname + '#inquiry');
+    }
+  </script>
+</body>
+</html>
