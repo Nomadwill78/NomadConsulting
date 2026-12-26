@@ -148,18 +148,30 @@
     return 'low';
   }
 
+  function isNum(v) {
+    return v !== null && v !== undefined && v !== '' && !isNaN(v);
+  }
+
+  // A board that rates the leader far more kindly than staff do (or the reverse)
+  // may be seeing a managed picture. A gap of 1.0 or more is a finding on its own.
+  function gapLevel(boardMean, staffMean) {
+    if (!isNum(boardMean) || !isNum(staffMean)) return null;
+    return Math.abs(Number(boardMean) - Number(staffMean)) >= 1.0 ? 'elevated' : 'low';
+  }
+
   function behaviorLevels(b) {
     b = b || {};
     return {
       conduct: conductLevel(b.conductMean),
       flags: flagLevel(b.flaggedItems),
-      people: peopleLevel(b.peopleTotal)
+      people: peopleLevel(b.peopleTotal),
+      gap: gapLevel(b.boardMean, b.staffMean)
     };
   }
 
   function behaviorSignalHigh(b) {
     var l = behaviorLevels(b);
-    var vals = [l.conduct, l.flags, l.people];
+    var vals = [l.conduct, l.flags, l.people, l.gap];
     if (vals.indexOf('high') !== -1) return true;
     return vals.filter(function (v) { return v === 'elevated'; }).length >= 2;
   }
@@ -177,10 +189,17 @@
       throw new Error('Score all 20 governance indicators.');
     }
     var overrides = input.overrides || [];
+    var signals = Array.isArray(input.signals) ? input.signals : null;
+    var behavior = Object.assign({}, input.behavior || {});
+    if (signals) behavior.peopleTotal = signals.filter(Boolean).length;
     var opportunityTotal = sum(indicators);
     var oppHigh = opportunitySignalHigh(indicators);
-    var levels = behaviorLevels(input.behavior);
-    var behHigh = behaviorSignalHigh(input.behavior);
+    var levels = behaviorLevels(behavior);
+    var behHigh = behaviorSignalHigh(behavior);
+    // Some signals need legal advice whatever the tier. C7 (index 6): paid staff
+    // logging unpaid or "volunteer" hours for their own employer.
+    var counselNotices = [];
+    if (signals && signals[6]) counselNotices.push('unpaid_hours');
     var tier;
     if (overrides.length > 0 || (oppHigh && behHigh)) tier = 4;
     else if (oppHigh) tier = 2;
@@ -204,6 +223,7 @@
       behaviorHigh: behHigh,
       overrideCount: overrides.length,
       missingBehavior: missingBehavior,
+      counselNotices: counselNotices,
       gaps: gaps
     };
   }

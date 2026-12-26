@@ -77,3 +77,31 @@ test('top gaps list indicators scored 2 in priority order', () => {
   const r = S.assess({ indicators: ind, behavior: {}, overrides: [] });
   assert.deepEqual(r.gaps.map((g) => g.number), [1, 9, 17]);
 });
+
+test('a board-staff gap of 1.0 or more is an elevated signal', () => {
+  assert.equal(S.behaviorLevels({ boardMean: 1, staffMean: 3 }).gap, 'elevated');
+  assert.equal(S.behaviorLevels({ boardMean: 2.4, staffMean: 1.5 }).gap, 'low');
+  assert.equal(S.behaviorLevels({ boardMean: 2 }).gap, null);
+});
+
+test('a board-staff gap cannot be averaged away (review finding)', () => {
+  // Board 1 and staff 3 average to 2.0; the gap must still push the result to Tier 3.
+  const r = S.assess({
+    indicators: Array(20).fill(0),
+    behavior: { conductMean: 2, flaggedItems: 0, peopleTotal: 0, boardMean: 1, staffMean: 3 },
+    overrides: []
+  });
+  assert.equal(r.behaviorLevels.gap, 'elevated');
+  assert.equal(r.tier, 3);
+});
+
+test('unpaid hours from paid staff raise a counsel notice at any tier (review finding)', () => {
+  const signals = Array(10).fill(false);
+  signals[6] = true; // C7
+  const r = S.assess({ indicators: Array(20).fill(0), behavior: { conductMean: 1.2, flaggedItems: 0 }, signals, overrides: [] });
+  assert.equal(r.tier, 1);
+  assert.deepEqual(r.counselNotices, ['unpaid_hours']);
+  assert.equal(r.behaviorLevels.people, 'low');
+  const none = S.assess({ indicators: Array(20).fill(0), behavior: {}, signals: Array(10).fill(false), overrides: [] });
+  assert.deepEqual(none.counselNotices, []);
+});

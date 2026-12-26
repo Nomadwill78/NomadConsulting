@@ -76,6 +76,14 @@
           <input type="number" id="flaggedItems" min="0" max="12" step="1" inputmode="numeric">
         </div>
         <div class="row">
+          <label for="boardMean">Board mean: average of items 1 to 12 from board raters only (1 to 5)</label>
+          <input type="number" id="boardMean" min="1" max="5" step="0.01" inputmode="decimal">
+        </div>
+        <div class="row">
+          <label for="staffMean">Staff mean: average of items 1 to 12 from direct reports and other staff (1 to 5)</label>
+          <input type="number" id="staffMean" min="1" max="5" step="0.01" inputmode="decimal">
+        </div>
+        <div class="row">
           <label for="politicalMean">Political skill mean: average of items 13 to 15 (optional, 1 to 5)</label>
           <input type="number" id="politicalMean" min="1" max="5" step="0.01" inputmode="decimal">
         </div>
@@ -96,6 +104,8 @@
       <div class="muted">Risk tier</div>
       <div class="big">Tier <span id="tierNum"></span>: <span id="tierName"></span></div>
       <p><span class="tier" id="tierBadge"></span> <span id="tierResponse"></span></p>
+      <div id="counsel" class="notice" hidden><p><strong>Raise this with counsel, whatever the tier.</strong> Paid staff are logging unpaid or "volunteer" hours for the organization. The Department of Labor states that paid employees of a nonprofit cannot volunteer to provide the same type of services they are employed to provide (Fact Sheet 14A).</p></div>
+      <div id="gapNote" class="notice" hidden><p id="gapText"></p></div>
       <div id="incomplete" class="notice" hidden><p>Module B or C is incomplete, so this tier rests mainly on governance structures. Complete the survey and HR review before acting on a Tier 1 or Tier 2 result.</p></div>
 
       <h3>Scores</h3>
@@ -236,15 +246,19 @@
           var conductMean = numOrNull('conductMean', 1, 5);
           var flaggedItems = numOrNull('flaggedItems', 0, 12);
           var politicalMean = numOrNull('politicalMean', 1, 5);
+          var boardMean = numOrNull('boardMean', 1, 5);
+          var staffMean = numOrNull('staffMean', 1, 5);
+          var signals = S.SIGNALS.map(function (s, i) { return document.getElementById('sig' + (i + 1)).checked; });
           if (flaggedItems !== null && !Number.isInteger(flaggedItems)) throw new Error('Flagged items must be a whole number.');
 
           var r = S.assess({
             indicators: indicators,
             overrides: overrides,
-            behavior: { conductMean: conductMean, flaggedItems: flaggedItems, peopleTotal: peopleTotal }
+            signals: signals,
+            behavior: { conductMean: conductMean, flaggedItems: flaggedItems, boardMean: boardMean, staffMean: staffMean }
           });
           errorEl.hidden = true;
-          render(r, { conductMean: conductMean, flaggedItems: flaggedItems, peopleTotal: peopleTotal, politicalMean: politicalMean, overrides: overrides });
+          render(r, { conductMean: conductMean, flaggedItems: flaggedItems, peopleTotal: peopleTotal, politicalMean: politicalMean, boardMean: boardMean, staffMean: staffMean, overrides: overrides });
         } catch (err) {
           errorEl.textContent = err.message;
           errorEl.hidden = false;
@@ -266,6 +280,15 @@
         document.getElementById('tierResponse').textContent = r.response;
         // Module C is always answered (unchecked boxes count as zero), so only Module B can be missing.
         document.getElementById('incomplete').hidden = !(v.conductMean === null || v.flaggedItems === null);
+        document.getElementById('counsel').hidden = r.counselNotices.indexOf('unpaid_hours') === -1;
+        var gapNote = document.getElementById('gapNote');
+        if (r.behaviorLevels.gap === 'elevated') {
+          var kinder = v.boardMean < v.staffMean ? 'The board sees less concerning conduct than staff do' : 'Staff see less concerning conduct than the board does';
+          document.getElementById('gapText').textContent = kinder + ' (board ' + v.boardMean.toFixed(2) + ', staff ' + v.staffMean.toFixed(2) + '). A gap of 1 point or more is a finding in itself: one group may be seeing a managed picture. It counts as an elevated behavior signal.';
+          gapNote.hidden = false;
+        } else {
+          gapNote.hidden = true;
+        }
 
         var rows = document.getElementById('scoreRows');
         rows.innerHTML = '';
@@ -278,6 +301,7 @@
         addRow('Module A: opportunity total (0 to 40)', r.opportunityTotal + ' (' + LEVEL_WORDS[r.opportunityLevel] + ')');
         addRow('Module B: conduct mean (1 to 5)', v.conductMean === null ? 'Not entered' : v.conductMean.toFixed(2) + ' (' + LEVEL_WORDS[r.behaviorLevels.conduct] + ')');
         addRow('Module B: flagged items', v.flaggedItems === null ? 'Not entered' : v.flaggedItems + ' (' + LEVEL_WORDS[r.behaviorLevels.flags] + ')');
+        addRow('Module B: board and staff gap', r.behaviorLevels.gap === null ? 'Not entered' : Math.abs(v.boardMean - v.staffMean).toFixed(2) + ' points (' + LEVEL_WORDS[r.behaviorLevels.gap] + ')');
         addRow('Module C: people data signals (0 to 10)', v.peopleTotal + ' (' + LEVEL_WORDS[r.behaviorLevels.people] + ')');
         addRow('Critical overrides', v.overrides.length ? String(v.overrides.length) : 'None');
         addRow('Opportunity signal', r.opportunityHigh ? 'High' : 'Low');

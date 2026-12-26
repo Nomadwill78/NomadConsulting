@@ -128,7 +128,7 @@ Each signal present scores 1, for a total of 0 to 10. Compare against the organi
 | C9 | Low trust or psychological safety on the staff survey | Survey results | Bottom quarter of the instrument’s scale, or a drop of 15% or more year over year |
 | C10 | Rising use of non-disparagement terms in staff separations | Separation agreements | More in the last 12 months than the prior 24 combined |
 
-C7 matters legally as well as ethically: the Department of Labor states that paid employees of a nonprofit cannot volunteer to provide the same type of services they are employed to provide ([DOL Fact Sheet 14A](https://www.dol.gov/agencies/whd/fact-sheets/14a-flsa-non-profits)). Flag it to counsel if found.
+C7 matters legally as well as ethically: the Department of Labor states that paid employees of a nonprofit cannot volunteer to provide the same type of services they are employed to provide ([DOL Fact Sheet 14A](https://www.dol.gov/agencies/whd/fact-sheets/14a-flsa-non-profits)). Flag it to counsel if found, whatever the tier: the assessment tool shows a separate counsel notice whenever C7 is checked.
 
 ## Module D: optional self-report scales
 
@@ -158,8 +158,9 @@ The tier comes from two questions: how much room does the structure give for man
 | Conduct (Module B, mean of B1 to B12 across non-self raters) | 1 to 5 | Under 2.0 | 2.0 to 2.49 | 2.5 or higher |
 | Conduct item flag (Module B) | Any item | No flags | 1 flagged item | 2 or more flagged items |
 | People data (Module C total) | 0 to 10 | 0 to 1 | 2 | 3 or more |
+| Board and staff gap (Module B, board mean versus staff mean) | 0 to 4 | Under 1.0 | 1.0 or more | |
 
-An item is flagged when 30% or more of raters in any group answer Often or Very often. The **behavior signal is high** when any of the three behavior rows (conduct mean, item flags, people data) reads High, or when two read Elevated. The **opportunity signal is high** when Module A reads High, or Elevated with any indicator from 1 to 3 or 9 scored 2.
+An item is flagged when 30% or more of raters in any group answer Often or Very often. The **behavior signal is high** when any of the four behavior rows (conduct mean, item flags, people data, board and staff gap) reads High, or when two read Elevated. Board and staff means are scored separately so a gap between them cannot be averaged away. The **opportunity signal is high** when Module A reads High, or Elevated with any indicator from 1 to 3 or 9 scored 2.
 
 | Tier | Opportunity | Behavior | Name | Board response time |
 | --- | --- | --- | --- | --- |
