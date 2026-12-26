@@ -1,6 +1,6 @@
 # Leadership integrity tools
 
-Nomad Consulting tools for helping nonprofit boards identify and address Machiavellian leadership conditions. Both pages are static HTML, run entirely in the browser, and save or send nothing.
+Nomad Consulting tools for helping nonprofit boards identify and address Machiavellian leadership conditions. Published with the site at `/mach-iv/` (Mach IV self-reflection) and `/mach-iv/board-assessment.html`. Both pages are static HTML, run entirely in the browser, and save or send nothing.
 
 | File | What it is |
 | --- | --- |
@@ -8,7 +8,7 @@ Nomad Consulting tools for helping nonprofit boards identify and address Machiav
 | `board-assessment.html` | Board governance risk assessment: Module A (20 governance safeguards), Module B (360 summary), Module C (10 people-data signals), critical overrides, and a risk tier from 1 to 4 with next steps. |
 | `scoring.js` | All scoring rules in one place, shared by both pages and the tests. |
 | `PLAN.md` | The full Machiavellianism Risk Assessment and Intervention Plan: research basis, guardrails, modules, thresholds, tiered interventions, SMART timeline, and sources. |
-| `tests/scoring.test.mjs` | Automated tests for the scoring rules. |
+| `../../tests/mach-iv-scoring.test.mjs` | Automated tests for the scoring rules (kept outside the published site folder). |
 | `styles.css`, `assets/` | Nomad Consulting brand styles (Navy #003766, Midnight #00172C, Gold #FFB300, Sand #F4F1EA) and logo. |
 
 ## Ground rules
@@ -24,7 +24,7 @@ Nomad Consulting tools for helping nonprofit boards identify and address Machiav
 Requires Node 18 or newer.
 
 ```
-node --test MachIV/tests/scoring.test.mjs
+node --test tests/mach-iv-scoring.test.mjs
 ```
 
 ## Licensing note

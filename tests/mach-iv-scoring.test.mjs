@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
-const S = require('../scoring.js');
+const S = require('../website/mach-iv/scoring.js');
 
 test('Mach IV has 20 items and 10 reverse-keyed', () => {
   assert.equal(S.MACH_IV_ITEMS.length, 20);
