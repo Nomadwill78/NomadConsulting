@@ -300,9 +300,9 @@ The 360 survey (Module B) should run in a separate anonymous survey tool. Store 
 
 ### The Mach IV page (fixed)
 
-The original `MachIV/index.html` had four problems: no reverse scoring on the 10 reverse-keyed items (so agreeing with "Honesty is the best policy in all cases" raised the score), at least four changed items and three missing originals, invented "low, moderate, high" cutoffs at 50 and 75, and a 5-point scale instead of the published 7-point scale.
+The original Mach IV page had four problems: no reverse scoring on the 10 reverse-keyed items (so agreeing with "Honesty is the best policy in all cases" raised the score), at least four changed items and three missing originals, invented "low, moderate, high" cutoffs at 50 and 75, and a 5-point scale instead of the published 7-point scale.
 
-The current page uses the 20 published items, the 7-point scale (range 20 to 140), correct reverse scoring, no categories, and a clear "self-reflection only" notice. Its scoring is covered by automated tests in `tests/scoring.test.mjs`. A 5-item MACH* version remains an option once its licensing terms are confirmed.
+The current page uses the 20 published items, the 7-point scale (range 20 to 140), correct reverse scoring, no categories, and a clear "self-reflection only" notice. Its scoring is covered by automated tests in `tests/mach-iv-scoring.test.mjs`. A 5-item MACH* version remains an option once its licensing terms are confirmed.
 
 ## Sources
 
