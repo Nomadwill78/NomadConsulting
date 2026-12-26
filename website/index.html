@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nomad Consulting | Nonprofit Strategy and Operations</title>
+<meta name="description" content="Nomad Consulting helps nonprofits with formation and compliance, board development, and grants and fundraising.">
+<style>
+:root{--navy:#003766;--midnight:#00172C;--white:#fff;--gold:#FFB300;--sand:#F4F1EA}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--midnight);background:var(--white)}
+.wrap{width:min(1040px,100% - 40px);margin:auto}
+header{background:var(--midnight);color:var(--white)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 0}
+header img{height:64px;width:auto}
+nav{display:flex;gap:18px;flex-wrap:wrap}
+nav a{color:var(--white);text-decoration:none}
+nav a:hover{text-decoration:underline}
+section{padding:64px 0}
+.navy{background:var(--navy);color:var(--white)}
+.sand{background:var(--sand)}
+h1,h2,h3{line-height:1.2;margin:0 0 16px;color:var(--navy)}
+.navy h1,.navy h2{color:var(--white)}
+h1{font-size:clamp(2rem,5vw,3.2rem);max-width:18ch}
+h2{font-size:clamp(1.6rem,3.5vw,2.2rem)}
+p{max-width:62ch}
+.btn{display:inline-block;background:var(--gold);color:var(--midnight);font:700 1rem/1.4 inherit;font-family:inherit;text-decoration:none;border:0;border-radius:6px;padding:14px 24px;cursor:pointer}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:28px}
+.card{background:var(--white);border-top:4px solid var(--gold);border-radius:8px;padding:24px;box-shadow:0 2px 12px rgba(0,23,44,.1)}
+form{display:grid;gap:14px;max-width:560px}
+label{display:grid;gap:4px;font-weight:600}
+input,textarea{font:inherit;padding:12px;border:1px solid #9aa8b6;border-radius:6px;width:100%}
+.btn:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+footer{background:var(--midnight);color:var(--white);padding:32px 0}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a href="#top"><img src="logo.png" alt="Nomad Consulting"></a>
+  <nav><a href="#services">Services</a><a href="#why">Why us</a><a href="#funder-fit">Funder-Fit</a><a href="#contact">Contact</a></nav>
+</div></header>
+<main id="top">
+<section class="navy"><div class="wrap">
+  <h1>Your nonprofit has a mission. We help you build the foundation to fulfill it.</h1>
+  <p>Most nonprofits don't fail from lack of mission. They fail from lack of infrastructure. Nomad Consulting builds the infrastructure your mission runs on.</p>
+  <a class="btn" href="https://calendly.com/nomadconsulting7/20-minute-discovery-call">Book a free 20-minute call</a>
+</div></section>
+<section id="services"><div class="wrap">
+  <h2>Core expertise</h2>
+  <div class="grid">
+    <div class="card"><h3>Formation and compliance</h3><p>Launch on solid legal footing. We help with nonprofit incorporation, 501(c)(3) filings and governance documents.</p></div>
+    <div class="card"><h3>Board development</h3><p>Board recruitment strategy, training and strategic planning facilitation to align your board with your needs.</p></div>
+    <div class="card"><h3>Grants and fundraising</h3><p>Diversify your revenue with sustainable fundraising campaigns and competitive grant proposals.</p></div>
+  </div>
+</div></section>
+<section class="sand" id="why"><div class="wrap">
+  <h2>Why Nomad Consulting</h2>
+  <div class="grid">
+    <div class="card"><h3>Experience you can trust</h3><p>Dr. Williams brings 25 years of nonprofit leadership and academic expertise in management.</p></div>
+    <div class="card"><h3>Tailored, not template</h3><p>Solutions built around your stage, your goals and your community.</p></div>
+    <div class="card"><h3>Results over reports</h3><p>Working frameworks and operational infrastructure that help your mission survive and grow.</p></div>
+  </div>
+</div></section>
+<section id="funder-fit"><div class="wrap">
+  <h2>Funder-Fit Research Sprint</h2>
+  <p>A source-linked shortlist of funders matched to your mission, programs, geography and eligibility. $697 one-time fee. No grant award is promised.</p>
+  <a class="btn" href="https://nomad-funder-fit-sprint.vercel.app/">See Funder-Fit</a>
+</div></section>
+<section class="sand" id="contact"><div class="wrap">
+  <h2>Contact us</h2>
+  <p>Tell us what you are working on, or email <a href="mailto:nomadconsulting7@gmail.com">nomadconsulting7@gmail.com</a>.</p>
+  <form action="https://formsubmit.co/95d26416330d4a2dac7ac735d8ad22d0" method="POST">
+    <input type="hidden" name="_subject" value="New website inquiry | Nomad Consulting">
+    <label>Name<input name="name" autocomplete="name" required></label>
+    <label>Email<input type="email" name="email" autocomplete="email" required></label>
+    <label>Message<textarea name="message" rows="5" required></textarea></label>
+    <button class="btn" type="submit">Send message</button>
+  </form>
+</div></section>
+</main>
+<footer><div class="wrap">Nomad Consulting &middot; Washington, D.C. &middot; &copy; 2026</div></footer>
+</body>
+</html>
